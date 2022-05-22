@@ -41,9 +41,21 @@ Status Code **200**
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|*anonymous*|[[Institution](#schemainstitution)]|false|none|none|
-|» id|integer(int64)|false|none|none|
-|» name|string(string)|false|none|none|
+|*anonymous*|[allOf]|false|none|none|
+
+*allOf*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» *anonymous*|[InstitutionProperties](#schemainstitutionproperties)|false|none|none|
+|»» id|integer(int64)|false|read-only|none|
+|»» name|string(string)|false|none|none|
+
+*and*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» *anonymous*|object|false|none|none|
 
 <aside class="success">
 This operation does not require authentication
@@ -61,7 +73,6 @@ This operation does not require authentication
 
 ```json
 {
-  "id": 0,
   "name": "string"
 }
 ```
@@ -77,40 +88,8 @@ This operation does not require authentication
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |201|[Created](https://tools.ietf.org/html/rfc7231#section-6.3.2)|Institution created|None|
-
-<aside class="success">
-This operation does not require authentication
-</aside>
-
-## updateInstitution
-
-<a id="opIdupdateInstitution"></a>
-
-`PUT /institution`
-
-*Updates an institution*
-
-> Body parameter
-
-```json
-{
-  "id": 0,
-  "name": "string"
-}
-```
-
-<h3 id="updateinstitution-parameters">Parameters</h3>
-
-|Name|In|Type|Required|Description|
-|---|---|---|---|---|
-|body|body|[Institution](#schemainstitution)|true|New institution to be created|
-
-<h3 id="updateinstitution-responses">Responses</h3>
-
-|Status|Meaning|Description|Schema|
-|---|---|---|---|
-|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|Institution updated|None|
-|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|Institution not found|None|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Request is incomplete or invalid|None|
+|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|Insufficient permissions|None|
 
 <aside class="success">
 This operation does not require authentication
@@ -151,6 +130,43 @@ This operation does not require authentication
 This operation does not require authentication
 </aside>
 
+## updateInstitution
+
+<a id="opIdupdateInstitution"></a>
+
+`PATCH /institution/{id}`
+
+*Updates an institution*
+
+> Body parameter
+
+```json
+{
+  "name": "string"
+}
+```
+
+<h3 id="updateinstitution-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|id|path|integer|true|Id of institution|
+|body|body|[InstitutionProperties](#schemainstitutionproperties)|true|New institution to be created|
+
+<h3 id="updateinstitution-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|Institution updated|None|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Request is incomplete or invalid|None|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|User is not authorized|None|
+|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|Insufficient permissions|None|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|Institution not found|None|
+
+<aside class="success">
+This operation does not require authentication
+</aside>
+
 <h1 id="bildungsportal-location">location</h1>
 
 Access to Locations
@@ -179,7 +195,8 @@ Access to Locations
     "id": 0,
     "address": "string",
     "zip": "string",
-    "city": "string"
+    "city": "string",
+    "institutionId": 0
   }
 ]
 ```
@@ -196,11 +213,24 @@ Status Code **200**
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|*anonymous*|[[Location](#schemalocation)]|false|none|none|
-|» id|integer(int64)|false|none|none|
-|» address|string(string)|false|none|none|
-|» zip|string(string)|false|none|none|
-|» city|string(string)|false|none|none|
+|*anonymous*|[allOf]|false|none|none|
+
+*allOf*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» *anonymous*|[LocationProperties](#schemalocationproperties)|false|none|none|
+|»» id|integer(int64)|false|read-only|none|
+|»» address|string(string)|false|none|none|
+|»» zip|string(string)|false|none|none|
+|»» city|string(string)|false|none|none|
+|»» institutionId|integer(int64)|false|none|none|
+
+*and*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» *anonymous*|object|false|none|none|
 
 <aside class="success">
 This operation does not require authentication
@@ -218,10 +248,10 @@ This operation does not require authentication
 
 ```json
 {
-  "id": 0,
   "address": "string",
   "zip": "string",
-  "city": "string"
+  "city": "string",
+  "institutionId": 0
 }
 ```
 
@@ -237,42 +267,87 @@ This operation does not require authentication
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |201|[Created](https://tools.ietf.org/html/rfc7231#section-6.3.2)|Location created|None|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Request is incomplete or invalid|None|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|User is not authorized|None|
+|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|Insufficient permissions|None|
 
 <aside class="success">
 This operation does not require authentication
 </aside>
 
-## updateLocationOfInstitution
+## singleLocation
 
-<a id="opIdupdateLocationOfInstitution"></a>
+<a id="opIdsingleLocation"></a>
 
-`PUT /institution/{id}/location`
+`GET /location/{id}`
 
-*Updates an location for specific institution*
+*Returns specific location*
 
-> Body parameter
+<h3 id="singlelocation-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|id|path|integer|true|Id of location|
+
+> Example responses
+
+> 200 Response
 
 ```json
 {
   "id": 0,
   "address": "string",
   "zip": "string",
-  "city": "string"
+  "city": "string",
+  "institutionId": 0
 }
 ```
 
-<h3 id="updatelocationofinstitution-parameters">Parameters</h3>
+<h3 id="singlelocation-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|Successful operation|[Location](#schemalocation)|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|Location not found|None|
+
+<aside class="success">
+This operation does not require authentication
+</aside>
+
+## updateLocation
+
+<a id="opIdupdateLocation"></a>
+
+`PATCH /location/{id}`
+
+*Updates an location*
+
+> Body parameter
+
+```json
+{
+  "address": "string",
+  "zip": "string",
+  "city": "string",
+  "institutionId": 0
+}
+```
+
+<h3 id="updatelocation-parameters">Parameters</h3>
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|id|path|integer|true|Id of institution|
-|body|body|[Location](#schemalocation)|true|New location to be created|
+|id|path|integer|true|Id of location|
+|body|body|[LocationProperties](#schemalocationproperties)|true|Updated location|
 
-<h3 id="updatelocationofinstitution-responses">Responses</h3>
+<h3 id="updatelocation-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|Location updated|None|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Request is incomplete or invalid|None|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|User is not authorized|None|
+|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|Insufficient permissions|None|
 |404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|Location not found|None|
 
 <aside class="success">
@@ -316,9 +391,21 @@ Status Code **200**
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|*anonymous*|[[Student](#schemastudent)]|false|none|none|
-|» id|integer(int64)|false|none|none|
-|» name|string(string)|false|none|none|
+|*anonymous*|[allOf]|false|none|none|
+
+*allOf*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» *anonymous*|[StudentProperties](#schemastudentproperties)|false|none|none|
+|»» id|integer(int64)|false|read-only|none|
+|»» name|string(string)|false|none|none|
+
+*and*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» *anonymous*|object|false|none|none|
 
 <aside class="success">
 This operation does not require authentication
@@ -336,7 +423,6 @@ This operation does not require authentication
 
 ```json
 {
-  "id": 0,
   "name": "string"
 }
 ```
@@ -352,40 +438,9 @@ This operation does not require authentication
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |201|[Created](https://tools.ietf.org/html/rfc7231#section-6.3.2)|Student created|None|
-
-<aside class="success">
-This operation does not require authentication
-</aside>
-
-## updateStudent
-
-<a id="opIdupdateStudent"></a>
-
-`PUT /student`
-
-*Updates an student*
-
-> Body parameter
-
-```json
-{
-  "id": 0,
-  "name": "string"
-}
-```
-
-<h3 id="updatestudent-parameters">Parameters</h3>
-
-|Name|In|Type|Required|Description|
-|---|---|---|---|---|
-|body|body|[Student](#schemastudent)|true|New student to be created|
-
-<h3 id="updatestudent-responses">Responses</h3>
-
-|Status|Meaning|Description|Schema|
-|---|---|---|---|
-|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|Student updated|None|
-|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|Student not found|None|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Request is incomplete or invalid|None|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|User is not authorized|None|
+|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|Insufficient permissions|None|
 
 <aside class="success">
 This operation does not require authentication
@@ -421,6 +476,43 @@ This operation does not require authentication
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|Successful operation|[Student](#schemastudent)|
+
+<aside class="success">
+This operation does not require authentication
+</aside>
+
+## updateStudent
+
+<a id="opIdupdateStudent"></a>
+
+`PATCH /student/{id}`
+
+*Updates an student*
+
+> Body parameter
+
+```json
+{
+  "name": "string"
+}
+```
+
+<h3 id="updatestudent-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|id|path|integer|true|Id of student|
+|body|body|[StudentProperties](#schemastudentproperties)|true|Updated student|
+
+<h3 id="updatestudent-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|Student updated|None|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Request is incomplete or invalid|None|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|User is not authorized|None|
+|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|Insufficient permissions|None|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|Student not found|None|
 
 <aside class="success">
 This operation does not require authentication
@@ -471,11 +563,23 @@ Status Code **200**
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|*anonymous*|[[Education](#schemaeducation)]|false|none|none|
-|» id|integer(int64)|false|none|none|
-|» locationId|integer(int64)|false|none|none|
-|» title|string(string)|false|none|none|
-|» description|string(string)|false|none|none|
+|*anonymous*|[allOf]|false|none|none|
+
+*allOf*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» *anonymous*|[EducationProperties](#schemaeducationproperties)|false|none|none|
+|»» id|integer(int64)|false|read-only|none|
+|»» locationId|integer(int64)|false|none|none|
+|»» title|string(string)|false|none|none|
+|»» description|string(string)|false|none|none|
+
+*and*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» *anonymous*|object|false|none|none|
 
 <aside class="success">
 This operation does not require authentication
@@ -493,7 +597,6 @@ This operation does not require authentication
 
 ```json
 {
-  "id": 0,
   "locationId": 0,
   "title": "string",
   "description": "string"
@@ -512,20 +615,31 @@ This operation does not require authentication
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |201|[Created](https://tools.ietf.org/html/rfc7231#section-6.3.2)|Education created|None|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Request is incomplete or invalid|None|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|User is not authorized|None|
+|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|Insufficient permissions|None|
 
 <aside class="success">
 This operation does not require authentication
 </aside>
 
-## updateEducationOfLocation
+## singleEducation
 
-<a id="opIdupdateEducationOfLocation"></a>
+<a id="opIdsingleEducation"></a>
 
-`PUT /location/{id}/education`
+`GET /education/{id}`
 
-*Updates an education for specific location*
+*Returns specific education*
 
-> Body parameter
+<h3 id="singleeducation-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|id|path|integer|true|Id of education|
+
+> Example responses
+
+> 200 Response
 
 ```json
 {
@@ -536,18 +650,50 @@ This operation does not require authentication
 }
 ```
 
+<h3 id="singleeducation-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|Successful operation|[Education](#schemaeducation)|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|Education not found|None|
+
+<aside class="success">
+This operation does not require authentication
+</aside>
+
+## updateEducationOfLocation
+
+<a id="opIdupdateEducationOfLocation"></a>
+
+`PATCH /education/{id}`
+
+*Updates an education*
+
+> Body parameter
+
+```json
+{
+  "locationId": 0,
+  "title": "string",
+  "description": "string"
+}
+```
+
 <h3 id="updateeducationoflocation-parameters">Parameters</h3>
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|id|path|integer|true|Id of location|
-|body|body|[Education](#schemaeducation)|true|New education to be created|
+|id|path|integer|true|Id of education|
+|body|body|[EducationProperties](#schemaeducationproperties)|true|Updated education|
 
 <h3 id="updateeducationoflocation-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|Education updated|None|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Request is incomplete or invalid|None|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|User is not authorized|None|
+|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|Insufficient permissions|None|
 |404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|Education not found|None|
 
 <aside class="success">
@@ -592,10 +738,22 @@ Status Code **200**
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|*anonymous*|[[Qualification](#schemaqualification)]|false|none|none|
-|» id|integer(int64)|false|none|none|
-|» name|string(string)|false|none|none|
-|» description|string(string)|false|none|none|
+|*anonymous*|[allOf]|false|none|none|
+
+*allOf*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» *anonymous*|[QualificationProperties](#schemaqualificationproperties)|false|none|none|
+|»» id|integer(int64)|false|read-only|none|
+|»» name|string(string)|false|none|none|
+|»» description|string(string)|false|none|none|
+
+*and*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» *anonymous*|object|false|none|none|
 
 <aside class="success">
 This operation does not require authentication
@@ -613,7 +771,6 @@ This operation does not require authentication
 
 ```json
 {
-  "id": 0,
   "name": "string",
   "description": "string"
 }
@@ -630,41 +787,9 @@ This operation does not require authentication
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |201|[Created](https://tools.ietf.org/html/rfc7231#section-6.3.2)|Qualification created|None|
-
-<aside class="success">
-This operation does not require authentication
-</aside>
-
-## updateQualification
-
-<a id="opIdupdateQualification"></a>
-
-`PUT /qualification`
-
-*Updates an qualification*
-
-> Body parameter
-
-```json
-{
-  "id": 0,
-  "name": "string",
-  "description": "string"
-}
-```
-
-<h3 id="updatequalification-parameters">Parameters</h3>
-
-|Name|In|Type|Required|Description|
-|---|---|---|---|---|
-|body|body|[Qualification](#schemaqualification)|true|New qualification to be created|
-
-<h3 id="updatequalification-responses">Responses</h3>
-
-|Status|Meaning|Description|Schema|
-|---|---|---|---|
-|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|Qualification updated|None|
-|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|Qualification not found|None|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Request is incomplete or invalid|None|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|User is not authorized|None|
+|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|Insufficient permissions|None|
 
 <aside class="success">
 This operation does not require authentication
@@ -701,6 +826,80 @@ This operation does not require authentication
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|Successful operation|[Qualification](#schemaqualification)|
+
+<aside class="success">
+This operation does not require authentication
+</aside>
+
+## updateQualification
+
+<a id="opIdupdateQualification"></a>
+
+`PATCH /qualification/{id}`
+
+*Updates an qualification*
+
+> Body parameter
+
+```json
+{
+  "name": "string",
+  "description": "string"
+}
+```
+
+<h3 id="updatequalification-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|id|path|integer|true|Id of qualification|
+|body|body|[QualificationProperties](#schemaqualificationproperties)|true|Updated qualification|
+
+<h3 id="updatequalification-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|Qualification updated|None|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Request is incomplete or invalid|None|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|User is not authorized|None|
+|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|Insufficient permissions|None|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|Qualification not found|None|
+
+<aside class="success">
+This operation does not require authentication
+</aside>
+
+## allQualificationsOfEducation
+
+<a id="opIdallQualificationsOfEducation"></a>
+
+`GET /education/{id}/qualification`
+
+*Returns all possible qualifications of specific education*
+
+<h3 id="allqualificationsofeducation-parameters">Parameters</h3>
+
+|Name|In|Type|Required|Description|
+|---|---|---|---|---|
+|id|path|integer|true|Id of education|
+
+> Example responses
+
+> 200 Response
+
+```json
+[
+  0
+]
+```
+
+<h3 id="allqualificationsofeducation-responses">Responses</h3>
+
+|Status|Meaning|Description|Schema|
+|---|---|---|---|
+|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|List of qualification ids|Inline|
+
+<h3 id="allqualificationsofeducation-responseschema">Response Schema</h3>
 
 <aside class="success">
 This operation does not require authentication
@@ -751,11 +950,23 @@ Status Code **200**
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|*anonymous*|[[Matriculation](#schemamatriculation)]|false|none|none|
-|» id|integer(int64)|false|none|none|
-|» studentId|integer(int64)|false|none|none|
-|» educationId|integer(int64)|false|none|none|
-|» date|string(iso8601)|false|none|none|
+|*anonymous*|[allOf]|false|none|none|
+
+*allOf*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» *anonymous*|[MatriculationProperties](#schemamatriculationproperties)|false|none|none|
+|»» id|integer(int64)|false|read-only|none|
+|»» studentId|integer(int64)|false|none|none|
+|»» educationId|integer(int64)|false|none|none|
+|»» date|string(iso8601)|false|none|none|
+
+*and*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» *anonymous*|object|false|none|none|
 
 <aside class="success">
 This operation does not require authentication
@@ -773,7 +984,6 @@ This operation does not require authentication
 
 ```json
 {
-  "id": 0,
   "studentId": 0,
   "educationId": 0,
   "date": "string"
@@ -792,42 +1002,47 @@ This operation does not require authentication
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |201|[Created](https://tools.ietf.org/html/rfc7231#section-6.3.2)|Matriculation created|None|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Request is incomplete or invalid|None|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|User is not authorized|None|
+|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|Insufficient permissions|None|
 
 <aside class="success">
 This operation does not require authentication
 </aside>
 
-## updateMatriculationOfStudent
+## updateMatriculation
 
-<a id="opIdupdateMatriculationOfStudent"></a>
+<a id="opIdupdateMatriculation"></a>
 
-`PUT /student/{id}/matriculation`
+`PATCH /matriculation/{id}`
 
-*Updates an matriculation for specific student*
+*Updates an matriculation*
 
 > Body parameter
 
 ```json
 {
-  "id": 0,
   "studentId": 0,
   "educationId": 0,
   "date": "string"
 }
 ```
 
-<h3 id="updatematriculationofstudent-parameters">Parameters</h3>
+<h3 id="updatematriculation-parameters">Parameters</h3>
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|id|path|integer|true|Id of student|
-|body|body|[Matriculation](#schemamatriculation)|true|New matriculation to be created|
+|id|path|integer|true|Id of matriculation|
+|body|body|[MatriculationProperties](#schemamatriculationproperties)|true|Updated matriculation|
 
-<h3 id="updatematriculationofstudent-responses">Responses</h3>
+<h3 id="updatematriculation-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|Matriculation updated|None|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Request is incomplete or invalid|None|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|User is not authorized|None|
+|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|Insufficient permissions|None|
 |404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|Matriculation not found|None|
 
 <aside class="success">
@@ -875,11 +1090,23 @@ Status Code **200**
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|*anonymous*|[[Matriculation](#schemamatriculation)]|false|none|none|
-|» id|integer(int64)|false|none|none|
-|» studentId|integer(int64)|false|none|none|
-|» educationId|integer(int64)|false|none|none|
-|» date|string(iso8601)|false|none|none|
+|*anonymous*|[allOf]|false|none|none|
+
+*allOf*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» *anonymous*|[MatriculationProperties](#schemamatriculationproperties)|false|none|none|
+|»» id|integer(int64)|false|read-only|none|
+|»» studentId|integer(int64)|false|none|none|
+|»» educationId|integer(int64)|false|none|none|
+|»» date|string(iso8601)|false|none|none|
+
+*and*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» *anonymous*|object|false|none|none|
 
 <aside class="success">
 This operation does not require authentication
@@ -896,12 +1123,7 @@ This operation does not require authentication
 > Body parameter
 
 ```json
-{
-  "id": 0,
-  "studentId": 0,
-  "educationId": 0,
-  "date": "string"
-}
+0
 ```
 
 <h3 id="creatematriculationofeducation-parameters">Parameters</h3>
@@ -909,50 +1131,16 @@ This operation does not require authentication
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
 |id|path|integer|true|Id of education|
-|body|body|[Matriculation](#schemamatriculation)|true|New matriculation to be created|
+|body|body|integer|true|Student id for matriculation|
 
 <h3 id="creatematriculationofeducation-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |201|[Created](https://tools.ietf.org/html/rfc7231#section-6.3.2)|Matriculation created|None|
-
-<aside class="success">
-This operation does not require authentication
-</aside>
-
-## updateMatriculationOfEducation
-
-<a id="opIdupdateMatriculationOfEducation"></a>
-
-`PUT /education/{id}/matriculation`
-
-*Updates an matriculation for specific education*
-
-> Body parameter
-
-```json
-{
-  "id": 0,
-  "studentId": 0,
-  "educationId": 0,
-  "date": "string"
-}
-```
-
-<h3 id="updatematriculationofeducation-parameters">Parameters</h3>
-
-|Name|In|Type|Required|Description|
-|---|---|---|---|---|
-|id|path|integer|true|Id of education|
-|body|body|[Matriculation](#schemamatriculation)|true|New matriculation to be created|
-
-<h3 id="updatematriculationofeducation-responses">Responses</h3>
-
-|Status|Meaning|Description|Schema|
-|---|---|---|---|
-|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|Matriculation updated|None|
-|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|Matriculation not found|None|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Request is incomplete or invalid|None|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|User is not authorized|None|
+|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|Insufficient permissions|None|
 
 <aside class="success">
 This operation does not require authentication
@@ -984,6 +1172,7 @@ Access to Assessments
 [
   {
     "id": 0,
+    "title": "string",
     "educationId": 0
   }
 ]
@@ -1001,9 +1190,22 @@ Status Code **200**
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|*anonymous*|[[Assessment](#schemaassessment)]|false|none|none|
-|» id|integer(int64)|false|none|none|
-|» educationId|integer(int64)|false|none|none|
+|*anonymous*|[allOf]|false|none|none|
+
+*allOf*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» *anonymous*|[AssessmentProperties](#schemaassessmentproperties)|false|none|none|
+|»» id|integer(int64)|false|read-only|none|
+|»» title|string(string)|false|none|none|
+|»» educationId|integer(int64)|false|read-only|none|
+
+*and*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» *anonymous*|object|false|none|none|
 
 <aside class="success">
 This operation does not require authentication
@@ -1021,8 +1223,7 @@ This operation does not require authentication
 
 ```json
 {
-  "id": 0,
-  "educationId": 0
+  "title": "string"
 }
 ```
 
@@ -1038,40 +1239,45 @@ This operation does not require authentication
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |201|[Created](https://tools.ietf.org/html/rfc7231#section-6.3.2)|Assessment created|None|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Request is incomplete or invalid|None|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|User is not authorized|None|
+|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|Insufficient permissions|None|
 
 <aside class="success">
 This operation does not require authentication
 </aside>
 
-## updateAssessmentOfEducation
+## updateAssessment
 
-<a id="opIdupdateAssessmentOfEducation"></a>
+<a id="opIdupdateAssessment"></a>
 
-`PUT /education/{id}/assessment`
+`PATCH /assessment/{id}`
 
-*Updates an assessment for specific education*
+*Updates an assessment*
 
 > Body parameter
 
 ```json
 {
-  "id": 0,
-  "educationId": 0
+  "title": "string"
 }
 ```
 
-<h3 id="updateassessmentofeducation-parameters">Parameters</h3>
+<h3 id="updateassessment-parameters">Parameters</h3>
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|id|path|integer|true|Id of education|
-|body|body|[Assessment](#schemaassessment)|true|New assessment to be created|
+|id|path|integer|true|Id of assessment|
+|body|body|[AssessmentProperties](#schemaassessmentproperties)|true|Updated assessment|
 
-<h3 id="updateassessmentofeducation-responses">Responses</h3>
+<h3 id="updateassessment-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|Assessment updated|None|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Request is incomplete or invalid|None|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|User is not authorized|None|
+|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|Insufficient permissions|None|
 |404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|Assessment not found|None|
 
 <aside class="success">
@@ -1122,10 +1328,22 @@ Status Code **200**
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|*anonymous*|[[Graduation](#schemagraduation)]|false|none|none|
-|» id|integer(int64)|false|none|none|
-|» matriculationId|integer(int64)|false|none|none|
-|» date|string(iso8601)|false|none|none|
+|*anonymous*|[allOf]|false|none|none|
+
+*allOf*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» *anonymous*|[GraduationProperties](#schemagraduationproperties)|false|none|none|
+|»» id|integer(int64)|false|read-only|none|
+|»» matriculationId|integer(int64)|false|none|none|
+|»» date|string(iso8601)|true|none|none|
+
+*and*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» *anonymous*|object|false|none|none|
 
 <aside class="success">
 This operation does not require authentication
@@ -1143,7 +1361,6 @@ This operation does not require authentication
 
 ```json
 {
-  "id": 0,
   "matriculationId": 0,
   "date": "string"
 }
@@ -1161,41 +1378,46 @@ This operation does not require authentication
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |201|[Created](https://tools.ietf.org/html/rfc7231#section-6.3.2)|Graduation created|None|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Request is incomplete or invalid|None|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|User is not authorized|None|
+|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|Insufficient permissions|None|
 
 <aside class="success">
 This operation does not require authentication
 </aside>
 
-## updateGraduationOfMatriculation
+## updateGraduation
 
-<a id="opIdupdateGraduationOfMatriculation"></a>
+<a id="opIdupdateGraduation"></a>
 
-`PUT /matriculation/{id}/graduation`
+`PATCH /graduation/{id}`
 
-*Updates an graduation for specific matriculation*
+*Updates an graduation*
 
 > Body parameter
 
 ```json
 {
-  "id": 0,
   "matriculationId": 0,
   "date": "string"
 }
 ```
 
-<h3 id="updategraduationofmatriculation-parameters">Parameters</h3>
+<h3 id="updategraduation-parameters">Parameters</h3>
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|id|path|integer|true|Id of matriculation|
-|body|body|[Graduation](#schemagraduation)|true|New graduation to be created|
+|id|path|integer|true|Id of graduation|
+|body|body|[GraduationProperties](#schemagraduationproperties)|true|Updated graduation|
 
-<h3 id="updategraduationofmatriculation-responses">Responses</h3>
+<h3 id="updategraduation-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|Graduation updated|None|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Request is incomplete or invalid|None|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|User is not authorized|None|
+|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|Insufficient permissions|None|
 |404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|Graduation not found|None|
 
 <aside class="success">
@@ -1247,11 +1469,23 @@ Status Code **200**
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|*anonymous*|[[Grade](#schemagrade)]|false|none|none|
-|» id|integer(int64)|false|none|none|
-|» matriculationId|integer(int64)|false|none|none|
-|» grade|number(float)|false|none|none|
-|» date|string(iso8601)|false|none|none|
+|*anonymous*|[allOf]|false|none|none|
+
+*allOf*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» *anonymous*|[GradeProperties](#schemagradeproperties)|false|none|none|
+|»» id|integer(int64)|false|read-only|none|
+|»» matriculationId|integer(int64)|false|none|none|
+|»» grade|number(float)|true|none|none|
+|»» date|string(iso8601)|true|none|none|
+
+*and*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» *anonymous*|object|false|none|none|
 
 <aside class="success">
 This operation does not require authentication
@@ -1269,7 +1503,6 @@ This operation does not require authentication
 
 ```json
 {
-  "id": 0,
   "matriculationId": 0,
   "grade": 0,
   "date": "string"
@@ -1288,42 +1521,47 @@ This operation does not require authentication
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |201|[Created](https://tools.ietf.org/html/rfc7231#section-6.3.2)|Grade created|None|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Request is incomplete or invalid|None|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|User is not authorized|None|
+|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|Insufficient permissions|None|
 
 <aside class="success">
 This operation does not require authentication
 </aside>
 
-## updateGradeOfMatriculation
+## updateGrade
 
-<a id="opIdupdateGradeOfMatriculation"></a>
+<a id="opIdupdateGrade"></a>
 
-`PUT /matriculation/{id}/grade`
+`PATCH /grade/{id}`
 
-*Updates an grade for specific matriculation*
+*Updates an grade*
 
 > Body parameter
 
 ```json
 {
-  "id": 0,
   "matriculationId": 0,
   "grade": 0,
   "date": "string"
 }
 ```
 
-<h3 id="updategradeofmatriculation-parameters">Parameters</h3>
+<h3 id="updategrade-parameters">Parameters</h3>
 
 |Name|In|Type|Required|Description|
 |---|---|---|---|---|
-|id|path|integer|true|Id of matriculation|
-|body|body|[Grade](#schemagrade)|true|New grade to be created|
+|id|path|integer|true|Id of grade|
+|body|body|[GradeProperties](#schemagradeproperties)|true|Updated grade|
 
-<h3 id="updategradeofmatriculation-responses">Responses</h3>
+<h3 id="updategrade-responses">Responses</h3>
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|Grade updated|None|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Request is incomplete or invalid|None|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|User is not authorized|None|
+|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|Insufficient permissions|None|
 |404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|Grade not found|None|
 
 <aside class="success">
@@ -1371,11 +1609,23 @@ Status Code **200**
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|*anonymous*|[[Grade](#schemagrade)]|false|none|none|
-|» id|integer(int64)|false|none|none|
-|» matriculationId|integer(int64)|false|none|none|
-|» grade|number(float)|false|none|none|
-|» date|string(iso8601)|false|none|none|
+|*anonymous*|[allOf]|false|none|none|
+
+*allOf*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» *anonymous*|[GradeProperties](#schemagradeproperties)|false|none|none|
+|»» id|integer(int64)|false|read-only|none|
+|»» matriculationId|integer(int64)|false|none|none|
+|»» grade|number(float)|true|none|none|
+|»» date|string(iso8601)|true|none|none|
+
+*and*
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|» *anonymous*|object|false|none|none|
 
 <aside class="success">
 This operation does not require authentication
@@ -1393,7 +1643,6 @@ This operation does not require authentication
 
 ```json
 {
-  "id": 0,
   "matriculationId": 0,
   "grade": 0,
   "date": "string"
@@ -1412,43 +1661,9 @@ This operation does not require authentication
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |201|[Created](https://tools.ietf.org/html/rfc7231#section-6.3.2)|Grade created|None|
-
-<aside class="success">
-This operation does not require authentication
-</aside>
-
-## updateGradeOfAssessment
-
-<a id="opIdupdateGradeOfAssessment"></a>
-
-`PUT /assessment/{id}/grade`
-
-*Updates an grade for specific assessment*
-
-> Body parameter
-
-```json
-{
-  "id": 0,
-  "matriculationId": 0,
-  "grade": 0,
-  "date": "string"
-}
-```
-
-<h3 id="updategradeofassessment-parameters">Parameters</h3>
-
-|Name|In|Type|Required|Description|
-|---|---|---|---|---|
-|id|path|integer|true|Id of assessment|
-|body|body|[Grade](#schemagrade)|true|New grade to be created|
-
-<h3 id="updategradeofassessment-responses">Responses</h3>
-
-|Status|Meaning|Description|Schema|
-|---|---|---|---|
-|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|Grade updated|None|
-|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|Grade not found|None|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Request is incomplete or invalid|None|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|User is not authorized|None|
+|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|Insufficient permissions|None|
 
 <aside class="success">
 This operation does not require authentication
@@ -1457,42 +1672,6 @@ This operation does not require authentication
 <h1 id="bildungsportal-requirement">requirement</h1>
 
 Access to Requirements
-
-## allQualificationsOfEducation
-
-<a id="opIdallQualificationsOfEducation"></a>
-
-`GET /education/{id}/qualification`
-
-*Returns all possible qualifications of specific education*
-
-<h3 id="allqualificationsofeducation-parameters">Parameters</h3>
-
-|Name|In|Type|Required|Description|
-|---|---|---|---|---|
-|id|path|integer|true|Id of education|
-
-> Example responses
-
-> 200 Response
-
-```json
-[
-  0
-]
-```
-
-<h3 id="allqualificationsofeducation-responses">Responses</h3>
-
-|Status|Meaning|Description|Schema|
-|---|---|---|---|
-|200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|List of qualification ids|Inline|
-
-<h3 id="allqualificationsofeducation-responseschema">Response Schema</h3>
-
-<aside class="success">
-This operation does not require authentication
-</aside>
 
 ## addQualificationsOfEducation
 
@@ -1522,6 +1701,9 @@ This operation does not require authentication
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |201|[Created](https://tools.ietf.org/html/rfc7231#section-6.3.2)|Qualification added|None|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Request is incomplete or invalid|None|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|User is not authorized|None|
+|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|Insufficient permissions|None|
 
 <aside class="success">
 This operation does not require authentication
@@ -1547,6 +1729,7 @@ This operation does not require authentication
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|Qualification removed|None|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|Requirement does not exist|None|
 
 <aside class="success">
 This operation does not require authentication
@@ -1615,7 +1798,10 @@ This operation does not require authentication
 
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
-|201|[Created](https://tools.ietf.org/html/rfc7231#section-6.3.2)|education added|None|
+|201|[Created](https://tools.ietf.org/html/rfc7231#section-6.3.2)|Education added|None|
+|400|[Bad Request](https://tools.ietf.org/html/rfc7231#section-6.5.1)|Request is incomplete or invalid|None|
+|401|[Unauthorized](https://tools.ietf.org/html/rfc7235#section-3.1)|User is not authorized|None|
+|403|[Forbidden](https://tools.ietf.org/html/rfc7231#section-6.5.3)|Insufficient permissions|None|
 
 <aside class="success">
 This operation does not require authentication
@@ -1641,12 +1827,35 @@ This operation does not require authentication
 |Status|Meaning|Description|Schema|
 |---|---|---|---|
 |200|[OK](https://tools.ietf.org/html/rfc7231#section-6.3.1)|Education removed|None|
+|404|[Not Found](https://tools.ietf.org/html/rfc7231#section-6.5.4)|Requirement does not exist|None|
 
 <aside class="success">
 This operation does not require authentication
 </aside>
 
 # Schemas
+
+<h2 id="tocS_InstitutionProperties">InstitutionProperties</h2>
+<!-- backwards compatibility -->
+<a id="schemainstitutionproperties"></a>
+<a id="schema_InstitutionProperties"></a>
+<a id="tocSinstitutionproperties"></a>
+<a id="tocsinstitutionproperties"></a>
+
+```json
+{
+  "id": 0,
+  "name": "string"
+}
+
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|id|integer(int64)|false|read-only|none|
+|name|string(string)|false|none|none|
 
 <h2 id="tocS_Institution">Institution</h2>
 <!-- backwards compatibility -->
@@ -1665,10 +1874,45 @@ This operation does not require authentication
 
 ### Properties
 
+allOf
+
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|id|integer(int64)|false|none|none|
-|name|string(string)|false|none|none|
+|*anonymous*|[InstitutionProperties](#schemainstitutionproperties)|false|none|none|
+
+and
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|*anonymous*|object|false|none|none|
+
+<h2 id="tocS_LocationProperties">LocationProperties</h2>
+<!-- backwards compatibility -->
+<a id="schemalocationproperties"></a>
+<a id="schema_LocationProperties"></a>
+<a id="tocSlocationproperties"></a>
+<a id="tocslocationproperties"></a>
+
+```json
+{
+  "id": 0,
+  "address": "string",
+  "zip": "string",
+  "city": "string",
+  "institutionId": 0
+}
+
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|id|integer(int64)|false|read-only|none|
+|address|string(string)|false|none|none|
+|zip|string(string)|false|none|none|
+|city|string(string)|false|none|none|
+|institutionId|integer(int64)|false|none|none|
 
 <h2 id="tocS_Location">Location</h2>
 <!-- backwards compatibility -->
@@ -1682,7 +1926,37 @@ This operation does not require authentication
   "id": 0,
   "address": "string",
   "zip": "string",
-  "city": "string"
+  "city": "string",
+  "institutionId": 0
+}
+
+```
+
+### Properties
+
+allOf
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|*anonymous*|[LocationProperties](#schemalocationproperties)|false|none|none|
+
+and
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|*anonymous*|object|false|none|none|
+
+<h2 id="tocS_StudentProperties">StudentProperties</h2>
+<!-- backwards compatibility -->
+<a id="schemastudentproperties"></a>
+<a id="schema_StudentProperties"></a>
+<a id="tocSstudentproperties"></a>
+<a id="tocsstudentproperties"></a>
+
+```json
+{
+  "id": 0,
+  "name": "string"
 }
 
 ```
@@ -1691,10 +1965,8 @@ This operation does not require authentication
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|id|integer(int64)|false|none|none|
-|address|string(string)|false|none|none|
-|zip|string(string)|false|none|none|
-|city|string(string)|false|none|none|
+|id|integer(int64)|false|read-only|none|
+|name|string(string)|false|none|none|
 
 <h2 id="tocS_Student">Student</h2>
 <!-- backwards compatibility -->
@@ -1713,10 +1985,43 @@ This operation does not require authentication
 
 ### Properties
 
+allOf
+
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|id|integer(int64)|false|none|none|
-|name|string(string)|false|none|none|
+|*anonymous*|[StudentProperties](#schemastudentproperties)|false|none|none|
+
+and
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|*anonymous*|object|false|none|none|
+
+<h2 id="tocS_EducationProperties">EducationProperties</h2>
+<!-- backwards compatibility -->
+<a id="schemaeducationproperties"></a>
+<a id="schema_EducationProperties"></a>
+<a id="tocSeducationproperties"></a>
+<a id="tocseducationproperties"></a>
+
+```json
+{
+  "id": 0,
+  "locationId": 0,
+  "title": "string",
+  "description": "string"
+}
+
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|id|integer(int64)|false|read-only|none|
+|locationId|integer(int64)|false|none|none|
+|title|string(string)|false|none|none|
+|description|string(string)|false|none|none|
 
 <h2 id="tocS_Education">Education</h2>
 <!-- backwards compatibility -->
@@ -1737,11 +2042,40 @@ This operation does not require authentication
 
 ### Properties
 
+allOf
+
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|id|integer(int64)|false|none|none|
-|locationId|integer(int64)|false|none|none|
-|title|string(string)|false|none|none|
+|*anonymous*|[EducationProperties](#schemaeducationproperties)|false|none|none|
+
+and
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|*anonymous*|object|false|none|none|
+
+<h2 id="tocS_QualificationProperties">QualificationProperties</h2>
+<!-- backwards compatibility -->
+<a id="schemaqualificationproperties"></a>
+<a id="schema_QualificationProperties"></a>
+<a id="tocSqualificationproperties"></a>
+<a id="tocsqualificationproperties"></a>
+
+```json
+{
+  "id": 0,
+  "name": "string",
+  "description": "string"
+}
+
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|id|integer(int64)|false|read-only|none|
+|name|string(string)|false|none|none|
 |description|string(string)|false|none|none|
 
 <h2 id="tocS_Qualification">Qualification</h2>
@@ -1762,11 +2096,43 @@ This operation does not require authentication
 
 ### Properties
 
+allOf
+
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|id|integer(int64)|false|none|none|
-|name|string(string)|false|none|none|
-|description|string(string)|false|none|none|
+|*anonymous*|[QualificationProperties](#schemaqualificationproperties)|false|none|none|
+
+and
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|*anonymous*|object|false|none|none|
+
+<h2 id="tocS_MatriculationProperties">MatriculationProperties</h2>
+<!-- backwards compatibility -->
+<a id="schemamatriculationproperties"></a>
+<a id="schema_MatriculationProperties"></a>
+<a id="tocSmatriculationproperties"></a>
+<a id="tocsmatriculationproperties"></a>
+
+```json
+{
+  "id": 0,
+  "studentId": 0,
+  "educationId": 0,
+  "date": "string"
+}
+
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|id|integer(int64)|false|read-only|none|
+|studentId|integer(int64)|false|none|none|
+|educationId|integer(int64)|false|none|none|
+|date|string(iso8601)|false|none|none|
 
 <h2 id="tocS_Matriculation">Matriculation</h2>
 <!-- backwards compatibility -->
@@ -1787,12 +2153,41 @@ This operation does not require authentication
 
 ### Properties
 
+allOf
+
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|id|integer(int64)|false|none|none|
-|studentId|integer(int64)|false|none|none|
-|educationId|integer(int64)|false|none|none|
-|date|string(iso8601)|false|none|none|
+|*anonymous*|[MatriculationProperties](#schemamatriculationproperties)|false|none|none|
+
+and
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|*anonymous*|object|false|none|none|
+
+<h2 id="tocS_AssessmentProperties">AssessmentProperties</h2>
+<!-- backwards compatibility -->
+<a id="schemaassessmentproperties"></a>
+<a id="schema_AssessmentProperties"></a>
+<a id="tocSassessmentproperties"></a>
+<a id="tocsassessmentproperties"></a>
+
+```json
+{
+  "id": 0,
+  "title": "string",
+  "educationId": 0
+}
+
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|id|integer(int64)|false|read-only|none|
+|title|string(string)|false|none|none|
+|educationId|integer(int64)|false|read-only|none|
 
 <h2 id="tocS_Assessment">Assessment</h2>
 <!-- backwards compatibility -->
@@ -1804,7 +2199,38 @@ This operation does not require authentication
 ```json
 {
   "id": 0,
+  "title": "string",
   "educationId": 0
+}
+
+```
+
+### Properties
+
+allOf
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|*anonymous*|[AssessmentProperties](#schemaassessmentproperties)|false|none|none|
+
+and
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|*anonymous*|object|false|none|none|
+
+<h2 id="tocS_GraduationProperties">GraduationProperties</h2>
+<!-- backwards compatibility -->
+<a id="schemagraduationproperties"></a>
+<a id="schema_GraduationProperties"></a>
+<a id="tocSgraduationproperties"></a>
+<a id="tocsgraduationproperties"></a>
+
+```json
+{
+  "id": 0,
+  "matriculationId": 0,
+  "date": "string"
 }
 
 ```
@@ -1813,8 +2239,9 @@ This operation does not require authentication
 
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|id|integer(int64)|false|none|none|
-|educationId|integer(int64)|false|none|none|
+|id|integer(int64)|false|read-only|none|
+|matriculationId|integer(int64)|false|none|none|
+|date|string(iso8601)|true|none|none|
 
 <h2 id="tocS_Graduation">Graduation</h2>
 <!-- backwards compatibility -->
@@ -1834,11 +2261,43 @@ This operation does not require authentication
 
 ### Properties
 
+allOf
+
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|id|integer(int64)|false|none|none|
+|*anonymous*|[GraduationProperties](#schemagraduationproperties)|false|none|none|
+
+and
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|*anonymous*|object|false|none|none|
+
+<h2 id="tocS_GradeProperties">GradeProperties</h2>
+<!-- backwards compatibility -->
+<a id="schemagradeproperties"></a>
+<a id="schema_GradeProperties"></a>
+<a id="tocSgradeproperties"></a>
+<a id="tocsgradeproperties"></a>
+
+```json
+{
+  "id": 0,
+  "matriculationId": 0,
+  "grade": 0,
+  "date": "string"
+}
+
+```
+
+### Properties
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|id|integer(int64)|false|read-only|none|
 |matriculationId|integer(int64)|false|none|none|
-|date|string(iso8601)|false|none|none|
+|grade|number(float)|true|none|none|
+|date|string(iso8601)|true|none|none|
 
 <h2 id="tocS_Grade">Grade</h2>
 <!-- backwards compatibility -->
@@ -1859,10 +2318,15 @@ This operation does not require authentication
 
 ### Properties
 
+allOf
+
 |Name|Type|Required|Restrictions|Description|
 |---|---|---|---|---|
-|id|integer(int64)|false|none|none|
-|matriculationId|integer(int64)|false|none|none|
-|grade|number(float)|false|none|none|
-|date|string(iso8601)|false|none|none|
+|*anonymous*|[GradeProperties](#schemagradeproperties)|false|none|none|
+
+and
+
+|Name|Type|Required|Restrictions|Description|
+|---|---|---|---|---|
+|*anonymous*|object|false|none|none|
 
